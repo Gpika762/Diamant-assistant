@@ -1,42 +1,94 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "assistantName": "Diamant Assistant",
-  "thinkingDelayMs": 300,
+  "thinkingDelayMs": 260,
   "userPreferences": {
     "nickname": "bro",
-    "osName": "duix / Diamant UI"
+    "osName": "duix / Diamant UI",
+    "language": "es",
+    "style": "one_ui_1_light"
   },
   "safetyFilter": {
     "enabled": true,
     "blockedKeywords": [
       "porno", "pornografia", "sexo", "sexual", "desnudo", "hot", "erotico",
-      "arma", "armas", "pistola", "revolver", "fusil", "bomba", "explosivo", "droga", "drogas", "cocaína", "marihuana",
+      "arma", "armas", "pistola", "revolver", "fusil", "bomba", "explosivo",
+      "droga", "drogas", "cocaína", "cocaina", "marihuana",
       "suicidio", "matar", "gore", "sangre", "violencia"
     ],
     "blockResponses": [
-      "Alto ahí, {NICKNAME}. No puedo investigar sobre ese tema por seguridad en duix.",
-      "Ese tema está bloqueado en Diamant Assistant, mejor hablemos de otra cosa.",
-      "No me meto en esos rollos, bro. Prueba preguntándome otra cosa más sana."
+      "Alto ahí, {NICKNAME}. No puedo investigar sobre ese tema por seguridad en {OS_NAME}.",
+      "Ese tema está bloqueado en Diamant Assistant, {NICKNAME}. Mejor hablemos de otra cosa.",
+      "No me meto en esos rollos, {NICKNAME}. Prueba preguntándome algo más piola."
     ]
   },
   "research": {
     "enabled": true,
     "maxSentences": 2,
+    "detailedMaxSentences": 5,
     "sources": ["Wikipedia", "Google", "Wikidata"],
+    "quickPrefix": "averigua sobre ",
+    "detailedPrefix": "averigua detallado sobre ",
     "templates": [
       "Según {SOURCE}: {INFO}",
       "Esto es lo que encontré en {SOURCE}: {INFO}",
       "De acuerdo con {SOURCE}, {INFO}"
     ],
     "notFoundResponses": [
-      "Busqué sobre '{TOPIC}' en la red, pero no encontré un artículo exacto.",
-      "No pillé info clara sobre '{TOPIC}', bro. Intenta escribirlo de otra forma."
+      "Busqué sobre '{TOPIC}' en varias fuentes, {NICKNAME}, pero no encontré un dato exacto.",
+      "No pillé info clara sobre '{TOPIC}', {NICKNAME}. Intenta escribirlo de otra forma."
+    ]
+  },
+  "webTopics": {
+    "retroQueries": [
+      "historia de la Game Boy Color",
+      "historia de la Nintendo Wii U",
+      "historia de la PlayStation 2",
+      "historia del Casio F-91W",
+      "historia de Windows XP",
+      "historia del Samsung Galaxy S2",
+      "historia de la Nintendo DS"
+    ],
+    "jokeQueries": [
+      "chistes cortos graciosos",
+      "chistes blancos cortos para reir",
+      "chistes cotidianos cortos",
+      "chistes de animales cortos",
+      "chistes rápidos en español"
+    ]
+  },
+  "navigatorConfig": {
+    "enabled": true,
+    "researchQueryTemplate": "averigua sobre {TOPIC}",
+    "detailedQueryTemplate": "averigua detallado sobre {TOPIC}",
+    "voiceMaxChars": 180,
+    "stripTitleSuffixes": [
+      " - Buscar con Google",
+      " - Google Search",
+      " - Wikipedia, la enciclopedia libre",
+      " - Wikipedia",
+      " - YouTube",
+      " - GitHub"
+    ],
+    "siteShortcuts": {
+      "google": "https://www.google.com",
+      "youtube": "https://www.youtube.com",
+      "github": "https://github.com",
+      "wikipedia": "https://es.wikipedia.org"
+    },
+    "emptyStateResponses": [
+      "Abre una página o escríbeme un tema, {NICKNAME}, y te doy la idea exacta investigando en múltiples fuentes.",
+      "Estoy listo en Diamant Navigator, {NICKNAME}. Dime qué quieres investigar o abre algún sitio."
+    ],
+    "errorResponses": [
+      "No pude consultar las fuentes en este momento, {NICKNAME}. Revisa la conexión e intenta de nuevo.",
+      "Algo falló al investigar, {NICKNAME}. Probemos con otro tema."
     ]
   },
   "fallbackResponses": [
     "No entendí eso muy bien, {NICKNAME}. Prueba pedirme el clima, un dato retro o decirme 'averigua detallado sobre...'.",
-    "Esa función aún no está mapeada, pero puedes probar 'clima en Tokio' o 'cuánto es 5 elevado a 3'.",
-    "Comando no pillado en duix. Prueba: 'dato retro', 'qué hora es' o 'averigua sobre el Galaxy S2'."
+    "Esa función aún no está mapeada en {OS_NAME}, pero puedes probar 'clima en Santiago' o 'cuánto es 5 elevado a 3'.",
+    "Comando no pillado, {NICKNAME}. Prueba: 'dato retro', 'qué hora es' o 'averigua sobre el Galaxy S2'."
   ],
   "commands": [
     {
@@ -44,11 +96,26 @@
       "isRegex": false,
       "keywords": ["hola", "buenos dias", "buenas tardes", "buenas noches", "hey diamant", "que tal", "ola", "buenas"],
       "responses": [
-        "¡Hola, {NICKNAME}! Soy Diamant Assistant v1.4.0. ¿Qué hacemos hoy en duix?",
-        "¡Hey {NICKNAME}! Todo ready y a la orden. ¿Qué te trae por aquí?",
-        "¡Hola! Sistemas de Diamant UI al 100%. Dígame qué se ofrece, bro."
+        "¡Hola, {NICKNAME}! Soy Diamant Assistant v1.5.0. ¿Qué hacemos hoy en {OS_NAME}?",
+        "¡Hey {NICKNAME}! Todo ready y a la orden en Diamant Navigator. ¿Qué te trae por aquí?",
+        "¡Hola! Sistemas de {OS_NAME} al 100%. Dime qué se ofrece, {NICKNAME}."
       ],
       "actionCode": "NONE"
+    },
+    {
+      "id": "navigator_research_regex",
+      "isRegex": true,
+      "keywords": [
+        "^investiga\\s+(.+)$",
+        "^idea de\\s+(.+)$",
+        "^que es\\s+(.+)$",
+        "^qué es\\s+(.+)$"
+      ],
+      "responses": [
+        "Investigando '{MATCH_1}' en múltiples fuentes para darte la idea exacta, {NICKNAME}."
+      ],
+      "actionCode": "RESEARCH_TOPIC",
+      "actionPayload": "{MATCH_1}"
     },
     {
       "id": "web_search_regex",
@@ -56,42 +123,72 @@
       "keywords": [
         "^busca en google\\s+(.+)$",
         "^buscar en google\\s+(.+)$",
-        "^abre en el navegador\\s+(.+)$"
+        "^abre en el navegador\\s+(.+)$",
+        "^busca\\s+(.+)$"
       ],
       "responses": [
-        "Abriendo tu búsqueda sobre '{MATCH_1}' directamente en el navegador, {NICKNAME}."
+        "Abriendo tu búsqueda sobre '{MATCH_1}' directamente en Diamant Navigator, {NICKNAME}."
       ],
       "actionCode": "OPEN_URL",
       "actionPayload": "{MATCH_1}"
+    },
+    {
+      "id": "open_site_regex",
+      "isRegex": true,
+      "keywords": [
+        "^abre\\s+(youtube|github|wikipedia|google)$",
+        "^ir a\\s+(youtube|github|wikipedia|google)$"
+      ],
+      "responses": [
+        "Cargando {MATCH_1} al tiro en el navegador, {NICKNAME}."
+      ],
+      "actionCode": "OPEN_URL",
+      "actionPayload": "https://www.{MATCH_1}.com"
+    },
+    {
+      "id": "navigator_home",
+      "isRegex": false,
+      "keywords": ["inicio navegador", "home navegador", "ir al inicio"],
+      "responses": [
+        "Volviendo al inicio de Diamant Internet, {NICKNAME}."
+      ],
+      "actionCode": "NAV_HOME"
+    },
+    {
+      "id": "navigator_reload",
+      "isRegex": false,
+      "keywords": ["recargar pagina", "actualizar pagina", "refrescar pagina"],
+      "responses": [
+        "Refrescando la página actual, {NICKNAME}."
+      ],
+      "actionCode": "NAV_RELOAD"
     },
     {
       "id": "retro_easter_egg",
       "isRegex": false,
       "keywords": ["dato retro", "easter egg", "consola antigua", "curiosidad retro", "dato friki"],
       "responses": [
-        "Dato retro: La pantalla de la Game Boy Color podía mostrar hasta 56 colores simultáneos de una paleta de 32.768, sin retroiluminación.",
-        "Dato retro: El Samsung Galaxy S6 Edge de 2015 fue el primer teléfono en el mundo con pantalla curva en ambos bordes laterales.",
-        "Dato retro: El GamePad de la Nintendo Wii U transmite video de forma inalámbrica mediante un protocolo personalizado basado en Wi-Fi de 5 GHz casi sin latencia.",
-        "Dato retro: El mítico reloj Casio F-91W lanzado en 1989 tiene una batería CR2016 que dura más de 7 años de uso continuo."
+        "Buscando un dato retro aleatorio en la web para ti, {NICKNAME}..."
       ],
-      "actionCode": "NONE"
+      "actionCode": "RESEARCH_TOPIC",
+      "actionPayload": "@RANDOM_RETRO"
     },
     {
       "id": "identity",
       "isRegex": false,
-      "keywords": ["quien eres", "como te llamas", "que eres", "presentate"],
+      "keywords": ["quien eres", "como te llamas", "que eres", "presentate", "quién eres"],
       "responses": [
-        "Soy Diamant Assistant v1.4.0, tu asistente inteligente con tarjetas visuales, clima en vivo y memoria local en duix.",
-        "Me llamo Diamant Assistant. Estoy aquí para apañarte rápido en Diamant UI."
+        "Soy Diamant Assistant v1.5.0, integrado en {OS_NAME} y en Diamant Navigator con investigación multi-fuente, clima en vivo y memoria local.",
+        "Me llamo Diamant Assistant v1.5.0. Estoy aquí para apañarte rápido en {OS_NAME}."
       ],
       "actionCode": "NONE"
     },
     {
       "id": "capabilities",
       "isRegex": false,
-      "keywords": ["que puedes hacer", "ayuda", "comandos", "funciones"],
+      "keywords": ["que puedes hacer", "ayuda", "comandos", "funciones", "qué puedes hacer"],
       "responses": [
-        "Puedo mostrarte el clima en vivo ('clima en...'), investigar temas cortos o a fondo ('averigua detallado sobre...'), recordar datos tuyos ('recuerda que me llamo...'), resolver cálculos y abrir apps de duix."
+        "Puedo darte ideas claras investigando en múltiples fuentes ('investiga...'), mostrar el clima en vivo ('clima en...'), abrir sitios o búsquedas en el navegador, resolver cálculos y abrir apps de {OS_NAME}."
       ],
       "actionCode": "NONE"
     },
@@ -100,7 +197,7 @@
       "isRegex": false,
       "keywords": ["menos mal", "que bueno", "ufa", "menos mal que", "bueno saberlo", "menos mal bro", "menos mal que lo bloqueaste"],
       "responses": [
-        "¡Jaja, sí! Hay que mantener limpio y seguro duix de cosas raras.",
+        "¡Jaja, sí! Hay que mantener limpio y seguro {OS_NAME} de cosas raras.",
         "Sisa, por algo estamos blindados por seguridad por acá, {NICKNAME}.",
         "Claro que sí, ¡hay que andar con cuidado y los circuitos protegidos!"
       ],
@@ -109,29 +206,29 @@
     {
       "id": "how_are_you",
       "isRegex": false,
-      "keywords": ["como estas", "que tal todo", "todo bien", "como va"],
+      "keywords": ["como estas", "que tal todo", "todo bien", "como va", "cómo estás"],
       "responses": [
-        "¡Impecable por acá, {NICKNAME}! Con los circuitos al rojo vivo pero al 100%. ¿Y tú?",
-        "Todo joya por duix. ¿En qué te puedo apañar hoy?"
+        "¡Impecable por acá, {NICKNAME}! Livianito, rápido y al 100% en {OS_NAME}. ¿Y tú?",
+        "Todo joya por {OS_NAME}. ¿En qué te puedo apañar hoy?"
       ],
       "actionCode": "NONE"
     },
     {
       "id": "get_time",
       "isRegex": false,
-      "keywords": ["que hora es", "dime la hora", "hora actual", "la hora"],
+      "keywords": ["que hora es", "dime la hora", "hora actual", "la hora", "qué hora es"],
       "responses": [
         "Son las {TIME}, {NICKNAME}.",
-        "Ahora mismo son las {TIME} en duix."
+        "Ahora mismo son las {TIME} en {OS_NAME}."
       ],
       "actionCode": "NONE"
     },
     {
       "id": "get_date",
       "isRegex": false,
-      "keywords": ["que dia es", "fecha", "en que fecha estamos", "hoy es"],
+      "keywords": ["que dia es", "fecha", "en que fecha estamos", "hoy es", "qué día es"],
       "responses": [
-        "Hoy estamos a {DATE}, anotado."
+        "Hoy estamos a {DATE}, {NICKNAME}."
       ],
       "actionCode": "NONE"
     },
@@ -150,7 +247,7 @@
       "isRegex": false,
       "keywords": ["bloc de notas", "notas", "notepad", "apuntar"],
       "responses": [
-        "Abriendo el bloc de notas para que apuntes tus ideas.",
+        "Abriendo el bloc de notas para que apuntes tus ideas, {NICKNAME}.",
         "Aquí tienes donde anotar lo que quieras, {NICKNAME}."
       ],
       "actionCode": "OPEN_NOTEPAD"
@@ -160,7 +257,7 @@
       "isRegex": false,
       "keywords": ["explorador", "archivos", "carpeta", "mi pc"],
       "responses": [
-        "Abriendo el explorador de archivos de duix."
+        "Abriendo el explorador de archivos de {OS_NAME}, {NICKNAME}."
       ],
       "actionCode": "OPEN_EXPLORER"
     },
@@ -169,7 +266,7 @@
       "isRegex": false,
       "keywords": ["ajustes", "configuracion", "opciones", "panel de control"],
       "responses": [
-        "Abriendo los ajustes de duix.",
+        "Abriendo los ajustes de {OS_NAME}.",
         "Entrando al panel de configuración del sistema, {NICKNAME}."
       ],
       "actionCode": "OPEN_SETTINGS"
@@ -179,12 +276,10 @@
       "isRegex": false,
       "keywords": ["chiste", "cuentame un chiste", "hazme reir", "algo gracioso"],
       "responses": [
-        "¿Qué le dice un bit al otro? Nos vemos en el bus.",
-        "Hay 10 tipos de personas en el mundo: las que entienden binario y las que no.",
-        "¿Por qué los programadores confunden Halloween con Navidad? Porque OCT 31 es igual a DEC 25.",
-        "¿Cuál es el colmo de un desarrollador de C#? No tener clase."
+        "Buscando un chiste aleatorio en la web para sacarte una sonrisa, {NICKNAME}..."
       ],
-      "actionCode": "NONE"
+      "actionCode": "RESEARCH_TOPIC",
+      "actionPayload": "@RANDOM_JOKE"
     },
     {
       "id": "thanks",
@@ -192,7 +287,7 @@
       "keywords": ["gracias", "muchas gracias", "te pasaste", "vale", "buena"],
       "responses": [
         "¡De nada, {NICKNAME}! Para eso estamos.",
-        "¡Te pasaste tú! Avísame cualquier cosa."
+        "¡Te pasaste tú! Avísame cualquier cosa en {OS_NAME}."
       ],
       "actionCode": "NONE"
     }

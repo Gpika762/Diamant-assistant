@@ -1,0 +1,58 @@
+{
+  "assistant_name": "Diamant Assistant",
+  "next_evolution": "S Assistant",
+  "version": "11.0",
+  "min_os_beta": "Beta 11",
+  "fallback_respuesta": "Incidencia registrada. Si estás probando algún módulo en concreto, dime qué ocurrió y reviso el estado del sistema.",
+  "intenciones": [
+    {
+      "id": "saludo_casual",
+      "palabras_clave": [
+        "hola", "wena", "buenas", "buenos dias", "buenas tardes", "buenas noches",
+        "gracias", "muchas gracias", "grax", "vale", "ok", "okay", "dale",
+        "buena", "bien", "listo", "entendido", "claro", "perfecto", "genial"
+      ],
+      "respuesta": "¡De nada, bro! Aquí sigo atento en Diamant OS si necesitas revisar algún módulo o hacer un chequeo.",
+      "enviar_correo": false,
+      "accion": "ninguna"
+    },
+    {
+      "id": "fallo_tienda_apps",
+      "palabras_clave": [
+        "tienda", "store", "app", "apps", "roslyn", "compilar", "compilacion",
+        "dll", "no instala", "no abre", "error al instalar", ".cs"
+      ],
+      "respuesta": "Revisando los logs exclusivos de instalación y ejecución de aplicaciones...",
+      "enviar_correo": true,
+      "accion": "revisar_apps"
+    },
+    {
+      "id": "fallo_nube_ota",
+      "palabras_clave": [
+        "ota", "actualizacion", "actualización", "nube", "render", "servidor",
+        "conexion", "conexión", "timeout", "internet", "banner"
+      ],
+      "respuesta": "Comprobando conexión en vivo con Diamant Cloud y estado de OtaAssets...",
+      "enviar_correo": true,
+      "accion": "chequeo_vivo"
+    },
+    {
+      "id": "rendimiento_sistema",
+      "palabras_clave": [
+        "lento", "lag", "traba", "pegado", "parpadeo", "ram", "memoria", "fps"
+      ],
+      "respuesta": "Midiendo consumo actual de memoria y estado de carpetas del sistema...",
+      "enviar_correo": false,
+      "accion": "chequeo_vivo"
+    },
+    {
+      "id": "info_asistente",
+      "palabras_clave": [
+        "quien eres", "quién eres", "s assistant", "diamant assistant", "version", "versión"
+      ],
+      "respuesta": "Soy Diamant Assistant (Kernel Support v11), preparando el camino hacia la arquitectura de S Assistant.",
+      "enviar_correo": false,
+      "accion": "ninguna"
+    }
+  ]
+}

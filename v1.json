@@ -1,7 +1,7 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "assistantName": "Diamant Assistant",
-  "thinkingDelayMs": 260,
+  "thinkingDelayMs": 220,
   "userPreferences": {
     "nickname": "bro",
     "osName": "duix / Diamant UI",
@@ -26,7 +26,7 @@
     "enabled": true,
     "maxSentences": 2,
     "detailedMaxSentences": 5,
-    "sources": ["Wikipedia", "Google", "Wikidata"],
+    "sources": ["Wikipedia", "DuckDuckGo", "Wikidata"],
     "quickPrefix": "averigua sobre ",
     "detailedPrefix": "averigua detallado sobre ",
     "templates": [
@@ -44,10 +44,15 @@
       "historia de la Game Boy Color",
       "historia de la Nintendo Wii U",
       "historia de la PlayStation 2",
+      "historia de la PSP",
       "historia del Casio F-91W",
       "historia de Windows XP",
+      "historia de Windows 7",
       "historia del Samsung Galaxy S2",
-      "historia de la Nintendo DS"
+      "historia del Samsung Galaxy S3",
+      "historia de la Nintendo DS",
+      "historia de la New Nintendo 3DS",
+      "historia de Internet Archive"
     ],
     "jokeQueries": [
       "chistes cortos graciosos",
@@ -74,7 +79,9 @@
       "google": "https://www.google.com",
       "youtube": "https://www.youtube.com",
       "github": "https://github.com",
-      "wikipedia": "https://es.wikipedia.org"
+      "wikipedia": "https://es.wikipedia.org",
+      "archive": "https://web.archive.org",
+      "reddit": "https://www.reddit.com"
     },
     "emptyStateResponses": [
       "Abre una página o escríbeme un tema, {NICKNAME}, y te doy la idea exacta investigando en múltiples fuentes.",
@@ -87,8 +94,8 @@
   },
   "fallbackResponses": [
     "No entendí eso muy bien, {NICKNAME}. Prueba pedirme el clima, un dato retro o decirme 'averigua detallado sobre...'.",
-    "Esa función aún no está mapeada en {OS_NAME}, pero puedes probar 'clima en Santiago' o 'cuánto es 5 elevado a 3'.",
-    "Comando no pillado, {NICKNAME}. Prueba: 'dato retro', 'qué hora es' o 'averigua sobre el Galaxy S2'."
+    "Esa función aún no está mapeada en {OS_NAME}, pero puedes probar 'clima en Santiago', 'dato retro' o 'cuánto es 5 elevado a 3'.",
+    "Comando no pillado, {NICKNAME}. Prueba: 'dato retro', 'qué hora es', 'lanza una moneda' o 'averigua sobre el Galaxy S2'."
   ],
   "commands": [
     {
@@ -118,32 +125,31 @@
       "actionPayload": "{MATCH_1}"
     },
     {
-      "id": "web_search_regex",
-      "isRegex": true,
-      "keywords": [
-        "^busca en google\\s+(.+)$",
-        "^buscar en google\\s+(.+)$",
-        "^abre en el navegador\\s+(.+)$",
-        "^busca\\s+(.+)$"
-      ],
-      "responses": [
-        "Abriendo tu búsqueda sobre '{MATCH_1}' directamente en Diamant Navigator, {NICKNAME}."
-      ],
-      "actionCode": "OPEN_URL",
-      "actionPayload": "{MATCH_1}"
-    },
-    {
       "id": "open_site_regex",
       "isRegex": true,
       "keywords": [
-        "^abre\\s+(youtube|github|wikipedia|google)$",
-        "^ir a\\s+(youtube|github|wikipedia|google)$"
+        "^abre\\s+(youtube|github|wikipedia|google|archive|reddit)$",
+        "^ir a\\s+(youtube|github|wikipedia|google|archive|reddit)$"
       ],
       "responses": [
         "Cargando {MATCH_1} al tiro en el navegador, {NICKNAME}."
       ],
       "actionCode": "OPEN_URL",
       "actionPayload": "https://www.{MATCH_1}.com"
+    },
+    {
+      "id": "web_search_regex",
+      "isRegex": true,
+      "keywords": [
+        "^busca en google\\s+(.+)$",
+        "^buscar en google\\s+(.+)$",
+        "^abre en el navegador\\s+(.+)$"
+      ],
+      "responses": [
+        "Abriendo tu búsqueda sobre '{MATCH_1}' directamente en Diamant Navigator, {NICKNAME}."
+      ],
+      "actionCode": "OPEN_URL",
+      "actionPayload": "{MATCH_1}"
     },
     {
       "id": "navigator_home",
@@ -164,6 +170,24 @@
       "actionCode": "NAV_RELOAD"
     },
     {
+      "id": "navigator_back",
+      "isRegex": false,
+      "keywords": ["atras navegador", "volver atras", "pagina anterior"],
+      "responses": [
+        "Volviendo a la página anterior en Diamant Navigator, {NICKNAME}."
+      ],
+      "actionCode": "NAV_BACK"
+    },
+    {
+      "id": "navigator_forward",
+      "isRegex": false,
+      "keywords": ["adelante navegador", "ir adelante", "pagina siguiente"],
+      "responses": [
+        "Avanzando a la página siguiente en Diamant Navigator, {NICKNAME}."
+      ],
+      "actionCode": "NAV_FORWARD"
+    },
+    {
       "id": "retro_easter_egg",
       "isRegex": false,
       "keywords": ["dato retro", "easter egg", "consola antigua", "curiosidad retro", "dato friki"],
@@ -172,6 +196,34 @@
       ],
       "actionCode": "RESEARCH_TOPIC",
       "actionPayload": "@RANDOM_RETRO"
+    },
+    {
+      "id": "coin_flip",
+      "isRegex": false,
+      "keywords": ["lanza una moneda", "cara o sello", "moneda al aire", "tira una moneda"],
+      "responses": [
+        "Tirando la moneda en {OS_NAME}... ¡Salió CARA, {NICKNAME}!",
+        "Tirando la moneda en {OS_NAME}... ¡Salió SELLO, {NICKNAME}!"
+      ],
+      "actionCode": "NONE"
+    },
+    {
+      "id": "system_info",
+      "isRegex": false,
+      "keywords": ["estado del sistema", "info del sistema", "version del asistente", "diagnostico"],
+      "responses": [
+        "Diamant Assistant v1.5.0 activo sobre {OS_NAME} con motor multi-fuente, clima Open-Meteo y memoria local operativa, {NICKNAME}."
+      ],
+      "actionCode": "NONE"
+    },
+    {
+      "id": "clear_chat",
+      "isRegex": false,
+      "keywords": ["limpiar chat", "borrar chat", "limpiar pantalla"],
+      "responses": [
+        "Limpiando la vista actual del chat en {OS_NAME}, {NICKNAME}."
+      ],
+      "actionCode": "CLEAR_CHAT"
     },
     {
       "id": "identity",
@@ -188,7 +240,7 @@
       "isRegex": false,
       "keywords": ["que puedes hacer", "ayuda", "comandos", "funciones", "qué puedes hacer"],
       "responses": [
-        "Puedo darte ideas claras investigando en múltiples fuentes ('investiga...'), mostrar el clima en vivo ('clima en...'), abrir sitios o búsquedas en el navegador, resolver cálculos y abrir apps de {OS_NAME}."
+        "Puedo darte ideas claras investigando en múltiples fuentes ('investiga...' o 'averigua detallado sobre...'), mostrar el clima en vivo ('clima en...'), lanzar moneda, abrir sitios en el navegador, resolver cálculos y abrir apps de {OS_NAME}."
       ],
       "actionCode": "NONE"
     },
@@ -200,6 +252,25 @@
         "¡Jaja, sí! Hay que mantener limpio y seguro {OS_NAME} de cosas raras.",
         "Sisa, por algo estamos blindados por seguridad por acá, {NICKNAME}.",
         "Claro que sí, ¡hay que andar con cuidado y los circuitos protegidos!"
+      ],
+      "actionCode": "NONE"
+    },
+    {
+      "id": "good_job",
+      "isRegex": false,
+      "keywords": ["excelente", "genial", "crack", "se ve filete", "quedó filete", "quedo filete", "tremendo"],
+      "responses": [
+        "¡Se agradece, {NICKNAME}! Seguimos puliendo {OS_NAME} a toda máquina.",
+        "¡Esa es la actitud, {NICKNAME}! Si quieres sumar más cosas, avísame nomás."
+      ],
+      "actionCode": "NONE"
+    },
+    {
+      "id": "bored",
+      "isRegex": false,
+      "keywords": ["estoy aburrido", "aburrimiento", "que hacemos", "qué hacemos"],
+      "responses": [
+        "Cero aburrimiento por acá, {NICKNAME}: pídemelo con 'dato retro', 'chiste' o dime 'cara o sello'."
       ],
       "actionCode": "NONE"
     },

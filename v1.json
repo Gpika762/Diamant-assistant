@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.5.5",
   "assistantName": "Diamant Assistant",
   "thinkingDelayMs": 220,
   "userPreferences": {
@@ -12,9 +12,9 @@
     "enabled": true,
     "blockedKeywords": [
       "porno", "pornografia", "sexo", "sexual", "desnudo", "hot", "erotico",
-      "arma", "armas", "pistola", "revolver", "fusil", "bomba", "explosivo",
+      "pistola", "revolver", "fusil", "bomba", "explosivo",
       "droga", "drogas", "cocaína", "cocaina", "marihuana",
-      "suicidio", "matar", "gore", "sangre", "violencia",
+      "suicidio", "matar", "gore", "sangre", "violencia"
     ],
     "blockResponses": [
       "Alto ahí, {NICKNAME}. No puedo investigar sobre ese tema por seguridad en {OS_NAME}.",
@@ -103,7 +103,7 @@
       "isRegex": false,
       "keywords": ["hola", "buenos dias", "buenas tardes", "buenas noches", "hey diamant", "que tal", "ola", "buenas"],
       "responses": [
-        "¡Hola, {NICKNAME}! Soy Diamant Assistant v1.6.0. ¿Qué hacemos hoy en {OS_NAME}?",
+        "¡Hola, {NICKNAME}! Soy Diamant Assistant v1.5.5. ¿Qué hacemos hoy en {OS_NAME}?",
         "¡Hey {NICKNAME}! Todo ready y a la orden en Diamant Navigator. ¿Qué te trae por aquí?",
         "¡Hola! Sistemas de {OS_NAME} al 100%. Dime qué se ofrece, {NICKNAME}."
       ],
@@ -113,9 +113,9 @@
       "id": "set_alarm_regex",
       "isRegex": true,
       "keywords": [
-        "^pon una alarma a las?\\s+(\\d{1,2}):(\\d{2})(?:\\s+(.+))?$",
-        "^alarma a las?\\s+(\\d{1,2}):(\\d{2})(?:\\s+(.+))?$",
-        "^despiertame a las?\\s+(\\d{1,2}):(\\d{2})(?:\\s+(.+))?$"
+        "^(?:pon|coloca|crea|programa)\\s+(?:una\\s+)?alarma\\s+a\\s+las?\\s+(\\d{1,2}):(\\d{2})(?:\\s+(.+))?$",
+        "^alarma\\s+a\\s+las?\\s+(\\d{1,2}):(\\d{2})(?:\\s+(.+))?$",
+        "^despiertame\\s+a\\s+las?\\s+(\\d{1,2}):(\\d{2})(?:\\s+(.+))?$"
       ],
       "responses": [
         "Dejando lista la alarma para las {MATCH_1}:{MATCH_2}, {NICKNAME}."
@@ -258,7 +258,7 @@
       "isRegex": false,
       "keywords": ["estado del sistema", "info del sistema", "version del asistente", "diagnostico"],
       "responses": [
-        "Diamant Assistant v1.6.0 activo sobre {OS_NAME} con motor multi-fuente, clima Open-Meteo, alarmas y revisión de correo operativa, {NICKNAME}."
+        "Diamant Assistant v1.5.5 activo sobre {OS_NAME} con motor multi-fuente, clima Open-Meteo, alarmas y revisión de correo operativa, {NICKNAME}."
       ],
       "actionCode": "NONE"
     },
@@ -276,8 +276,8 @@
       "isRegex": false,
       "keywords": ["quien eres", "como te llamas", "que eres", "presentate", "quién eres"],
       "responses": [
-        "Soy Diamant Assistant v1.6.0, integrado en {OS_NAME} y en Diamant Navigator con investigación multi-fuente, clima en vivo y memoria local.",
-        "Me llamo Diamant Assistant v1.6.0. Estoy aquí para apañarte rápido en {OS_NAME}."
+        "Soy Diamant Assistant v1.5.5, integrado en {OS_NAME} y en Diamant Navigator con investigación multi-fuente, clima en vivo y memoria local.",
+        "Me llamo Diamant Assistant v1.5.5. Estoy aquí para apañarte rápido en {OS_NAME}."
       ],
       "actionCode": "NONE"
     },

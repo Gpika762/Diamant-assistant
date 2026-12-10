@@ -14,7 +14,7 @@
       "porno", "pornografia", "sexo", "sexual", "desnudo", "hot", "erotico",
       "arma", "armas", "pistola", "revolver", "fusil", "bomba", "explosivo",
       "droga", "drogas", "cocaína", "cocaina", "marihuana",
-      "suicidio", "matar", "gore", "sangre", "violencia"
+      "suicidio", "matar", "gore", "sangre", "violencia",
     ],
     "blockResponses": [
       "Alto ahí, {NICKNAME}. No puedo investigar sobre ese tema por seguridad en {OS_NAME}.",

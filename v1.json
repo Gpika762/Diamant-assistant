@@ -1,5 +1,5 @@
 {
-  "version": "1.5.5",
+  "version": "1.6.0",
   "assistantName": "Diamant Assistant",
   "thinkingDelayMs": 220,
   "userPreferences": {
@@ -93,29 +93,83 @@
     ]
   },
   "fallbackResponses": [
-    "No entendí eso muy bien, {NICKNAME}. Prueba pedirme una alarma ('pon una alarma a las 07:30'), revisar correos, un dato retro o decirme 'averigua detallado sobre...'.",
-    "Esa función aún no está mapeada en {OS_NAME}, pero puedes probar 'clima en Santiago', 'dato retro' o 'cuánto es 5 elevado a 3'.",
-    "Comando no pillado, {NICKNAME}. Prueba: 'dato retro', 'qué hora es', 'revisa mi correo' o 'averigua sobre el Galaxy S2'."
+    "No entendí eso muy bien, {NICKNAME}. Prueba pedirme una alarma ('pon una alarma a las 07:30'), un evento ('crea un evento hoy a las 21:00 jugar Persona 3'), revisar correos o un dato retro.",
+    "Esa función aún no está mapeada en {OS_NAME}, pero puedes probar 'clima en Santiago', 'dato retro', 'revisa mi correo' o 'cuánto es 5 elevado a 3'.",
+    "Comando no pillado, {NICKNAME}. Prueba: 'dato retro', 'qué hora es', 'revisa mi correo', 'mis eventos' o 'averigua sobre el Galaxy S2'."
   ],
   "commands": [
     {
       "id": "greeting",
       "isRegex": false,
-      "keywords": ["hola", "buenos dias", "buenas tardes", "buenas noches", "hey diamant", "que tal", "ola", "buenas"],
+      "keywords": [
+        "hola", "buenos dias", "buenas tardes", "buenas noches", "hey diamant", "que tal", "ola", "buenas",
+        "wena", "wenass", "holi", "holis", "que onda"
+      ],
       "responses": [
-        "¡Hola, {NICKNAME}! Soy Diamant Assistant v1.5.5. ¿Qué hacemos hoy en {OS_NAME}?",
+        "¡Hola, {NICKNAME}! Soy Diamant Assistant v1.6.0. ¿Qué hacemos hoy en {OS_NAME}?",
         "¡Hey {NICKNAME}! Todo ready y a la orden en Diamant Navigator. ¿Qué te trae por aquí?",
         "¡Hola! Sistemas de {OS_NAME} al 100%. Dime qué se ofrece, {NICKNAME}."
       ],
       "actionCode": "NONE"
     },
     {
+      "id": "add_event_today_regex",
+      "isRegex": true,
+      "keywords": [
+        "^(?:crea|creaa|agrega|agrga|anota|anot|programa|agenda)\\s+(?:un\\s+)?(?:evento|evnto|recordatorio|recrdatorio)\\s+(?:hoy\\s+)?a\\s+las?\\s+(\\d{1,2}:\\d{2})\\s+(.+)$",
+        "^(?:recuerdame|recuérdame|recuerdme|acuerdame|acuérdame)\\s+(?:hoy\\s+)?a\\s+las?\\s+(\\d{1,2}:\\d{2})\\s+(.+)$"
+      ],
+      "responses": [
+        "Anotado en tu calendario para hoy a las {MATCH_1}: '{MATCH_2}', {NICKNAME}."
+      ],
+      "actionCode": "ADD_EVENT",
+      "actionPayload": "{MATCH_1}|{MATCH_2}"
+    },
+    {
+      "id": "add_event_date_regex",
+      "isRegex": true,
+      "keywords": [
+        "^(?:crea|creaa|agrega|agrga|anota|programa|agenda)\\s+(?:un\\s+)?(?:evento|evnto|recordatorio)\\s+(?:el\\s+)?(\\d{4}-\\d{2}-\\d{2}|\\d{2}/\\d{2}/\\d{4})\\s+a\\s+las?\\s+(\\d{1,2}:\\d{2})\\s+(.+)$"
+      ],
+      "responses": [
+        "Listo, agendé '{MATCH_3}' para el {MATCH_1} a las {MATCH_2}, {NICKNAME}."
+      ],
+      "actionCode": "ADD_EVENT",
+      "actionPayload": "{MATCH_1} {MATCH_2}|{MATCH_3}"
+    },
+    {
+      "id": "check_calendar",
+      "isRegex": false,
+      "keywords": [
+        "que eventos tengo", "qué eventos tengo", "que evntos tengo",
+        "revisa mi calendario", "revisar calendario", "ver calendario", "ver calnedario",
+        "mi agenda", "eventos de hoy", "mis eventos", "calendario"
+      ],
+      "responses": [
+        "Revisando tu agenda en {OS_NAME}, {NICKNAME}..."
+      ],
+      "actionCode": "CHECK_CALENDAR",
+      "actionPayload": ""
+    },
+    {
+      "id": "delete_event_regex",
+      "isRegex": true,
+      "keywords": [
+        "^(?:borra|borr|elimina|elimna|quita|cancela)\\s+(?:el\\s+)?(?:evento|evnto|recordatorio)\\s+(.+)$"
+      ],
+      "responses": [
+        "Eliminando el evento '{MATCH_1}' de tu calendario, {NICKNAME}."
+      ],
+      "actionCode": "DELETE_EVENT",
+      "actionPayload": "{MATCH_1}"
+    },
+    {
       "id": "set_alarm_regex",
       "isRegex": true,
       "keywords": [
-        "^(?:pon|coloca|crea|programa)\\s+(?:una\\s+)?alarma\\s+a\\s+las?\\s+(\\d{1,2}):(\\d{2})(?:\\s+(.+))?$",
-        "^alarma\\s+a\\s+las?\\s+(\\d{1,2}):(\\d{2})(?:\\s+(.+))?$",
-        "^despiertame\\s+a\\s+las?\\s+(\\d{1,2}):(\\d{2})(?:\\s+(.+))?$"
+        "^(?:pon|coloca|crea|programa)\\s+(?:una\\s+)?(?:alarma|alrma|alrm)\\s+a\\s+las?\\s+(\\d{1,2}:\\d{2})(?:\\s+(.+))?$",
+        "^(?:alarma|alrma)\\s+a\\s+las?\\s+(\\d{1,2}:\\d{2})(?:\\s+(.+))?$",
+        "^(?:despiertame|despiértame|despiertme)\\s+a\\s+las?\\s+(\\d{1,2}:\\d{2})(?:\\s+(.+))?$"
       ],
       "responses": [
         "Dejando lista la alarma para las {MATCH_1}:{MATCH_2}, {NICKNAME}."
@@ -126,7 +180,10 @@
     {
       "id": "stop_alarm",
       "isRegex": false,
-      "keywords": ["apaga la alarma", "deten la alarma", "detener alarma", "calla la alarma", "stop alarm"],
+      "keywords": [
+        "apaga la alarma", "apagar alarma", "deten la alarma", "detener alarma",
+        "calla la alarma", "stop alarm", "apaga la alrma"
+      ],
       "responses": [
         "Deteniendo la alarma activa en {OS_NAME}, {NICKNAME}."
       ],
@@ -136,8 +193,8 @@
       "id": "check_mail_regex",
       "isRegex": true,
       "keywords": [
-        "^(?:revisa|revisar|lee|leer|chequea|chequear)\\s+(?:mi\\s+|mis\\s+)?(?:correo|correos|gmail|bandeja)(?:\\s+(?:de\\s+|sobre\\s+)?(.+))?$",
-        "^(?:tengo|hay)\\s+(?:correos?|mensajes?)(?:\\s+(?:de\\s+|sobre\\s+)?(.+))?$"
+        "^(?:revisa|revisar|revisr|lee|leer|chequea|chequear|chekea)\\s+(?:mi\\s+|mis\\s+)?(?:correo|correos|coreo|coreos|gmail|bandeja)(?:\\s+(?:de\\s+|sobre\\s+)?(.+))?$",
+        "^(?:tengo|hay)\\s+(?:correos?|coreos?|mensajes?)(?:\\s+(?:de\\s+|sobre\\s+)?(.+))?$"
       ],
       "responses": [
         "Revisando tu bandeja de correo en {OS_NAME}, {NICKNAME}..."
@@ -148,7 +205,10 @@
     {
       "id": "check_mail_simple",
       "isRegex": false,
-      "keywords": ["revisar correo", "ver correos", "mis correos", "correo nuevo"],
+      "keywords": [
+        "revisar correo", "ver correos", "ver coreos", "mis correos", "mis coreos",
+        "correo nuevo", "revisa correo", "revisar coreo"
+      ],
       "responses": [
         "Revisando si tienes correos nuevos en {OS_NAME}, {NICKNAME}..."
       ],
@@ -159,10 +219,9 @@
       "id": "navigator_research_regex",
       "isRegex": true,
       "keywords": [
-        "^investiga\\s+(.+)$",
+        "^(?:investiga|invstiga|averigua|averigüa|avergua)\\s+(.+)$",
         "^idea de\\s+(.+)$",
-        "^que es\\s+(.+)$",
-        "^qué es\\s+(.+)$"
+        "^(?:que es|qué es|q es)\\s+(.+)$"
       ],
       "responses": [
         "Investigando '{MATCH_1}' en múltiples fuentes para darte la idea exacta, {NICKNAME}."
@@ -174,8 +233,7 @@
       "id": "open_site_regex",
       "isRegex": true,
       "keywords": [
-        "^abre\\s+(youtube|github|wikipedia|google|archive|reddit)$",
-        "^ir a\\s+(youtube|github|wikipedia|google|archive|reddit)$"
+        "^(?:abre|abr|ir a)\\s+(youtube|yt|github|wikipedia|wiki|google|archive|reddit)$"
       ],
       "responses": [
         "Cargando {MATCH_1} al tiro en el navegador, {NICKNAME}."
@@ -187,9 +245,7 @@
       "id": "web_search_regex",
       "isRegex": true,
       "keywords": [
-        "^busca en google\\s+(.+)$",
-        "^buscar en google\\s+(.+)$",
-        "^abre en el navegador\\s+(.+)$"
+        "^(?:busca en google|buscar en google|busc en google|abre en el navegador)\\s+(.+)$"
       ],
       "responses": [
         "Abriendo tu búsqueda sobre '{MATCH_1}' directamente en Diamant Navigator, {NICKNAME}."
@@ -200,7 +256,7 @@
     {
       "id": "navigator_home",
       "isRegex": false,
-      "keywords": ["inicio navegador", "home navegador", "ir al inicio"],
+      "keywords": ["inicio navegador", "home navegador", "ir al inicio", "incio navegador"],
       "responses": [
         "Volviendo al inicio de Diamant Internet, {NICKNAME}."
       ],
@@ -209,7 +265,7 @@
     {
       "id": "navigator_reload",
       "isRegex": false,
-      "keywords": ["recargar pagina", "actualizar pagina", "refrescar pagina"],
+      "keywords": ["recargar pagina", "recargar página", "actualizar pagina", "refrescar pagina", "recargarr pagina"],
       "responses": [
         "Refrescando la página actual, {NICKNAME}."
       ],
@@ -218,7 +274,7 @@
     {
       "id": "navigator_back",
       "isRegex": false,
-      "keywords": ["atras navegador", "volver atras", "pagina anterior"],
+      "keywords": ["atras navegador", "atrás navegador", "volver atras", "pagina anterior", "página anterior"],
       "responses": [
         "Volviendo a la página anterior en Diamant Navigator, {NICKNAME}."
       ],
@@ -227,7 +283,7 @@
     {
       "id": "navigator_forward",
       "isRegex": false,
-      "keywords": ["adelante navegador", "ir adelante", "pagina siguiente"],
+      "keywords": ["adelante navegador", "ir adelante", "pagina siguiente", "página siguiente"],
       "responses": [
         "Avanzando a la página siguiente en Diamant Navigator, {NICKNAME}."
       ],
@@ -236,7 +292,10 @@
     {
       "id": "retro_easter_egg",
       "isRegex": false,
-      "keywords": ["dato retro", "easter egg", "consola antigua", "curiosidad retro", "dato friki"],
+      "keywords": [
+        "dato retro", "dato rtero", "dat retro", "easter egg",
+        "consola antigua", "curiosidad retro", "dato friki"
+      ],
       "responses": [
         "Buscando un dato retro aleatorio en la web para ti, {NICKNAME}..."
       ],
@@ -246,7 +305,10 @@
     {
       "id": "coin_flip",
       "isRegex": false,
-      "keywords": ["lanza una moneda", "cara o sello", "moneda al aire", "tira una moneda"],
+      "keywords": [
+        "lanza una moneda", "cara o sello", "moneda al aire",
+        "tira una moneda", "lanzar moneda"
+      ],
       "responses": [
         "Tirando la moneda en {OS_NAME}... ¡Salió CARA, {NICKNAME}!",
         "Tirando la moneda en {OS_NAME}... ¡Salió SELLO, {NICKNAME}!"
@@ -256,16 +318,22 @@
     {
       "id": "system_info",
       "isRegex": false,
-      "keywords": ["estado del sistema", "info del sistema", "version del asistente", "diagnostico"],
+      "keywords": [
+        "estado del sistema", "info del sistema", "version del asistente",
+        "versión del asistente", "diagnostico", "diagnóstico", "estdo del sistema"
+      ],
       "responses": [
-        "Diamant Assistant v1.5.5 activo sobre {OS_NAME} con motor multi-fuente, clima Open-Meteo, alarmas y revisión de correo operativa, {NICKNAME}."
+        "Diamant Assistant v1.6.0 activo sobre {OS_NAME} con motor multi-fuente, clima Open-Meteo, calendario, alarmas y revisión de correo operativa, {NICKNAME}."
       ],
       "actionCode": "NONE"
     },
     {
       "id": "clear_chat",
       "isRegex": false,
-      "keywords": ["limpiar chat", "borrar chat", "limpiar pantalla"],
+      "keywords": [
+        "limpiar chat", "limpiar cht", "borrar chat", "borra chat",
+        "limpiar pantalla", "limpiar pantlla"
+      ],
       "responses": [
         "Limpiando la vista actual del chat en {OS_NAME}, {NICKNAME}."
       ],
@@ -274,26 +342,35 @@
     {
       "id": "identity",
       "isRegex": false,
-      "keywords": ["quien eres", "como te llamas", "que eres", "presentate", "quién eres"],
+      "keywords": [
+        "quien eres", "quién eres", "como te llamas", "cómo te llamas",
+        "que eres", "qué eres", "presentate", "preséntate"
+      ],
       "responses": [
-        "Soy Diamant Assistant v1.5.5, integrado en {OS_NAME} y en Diamant Navigator con investigación multi-fuente, clima en vivo y memoria local.",
-        "Me llamo Diamant Assistant v1.5.5. Estoy aquí para apañarte rápido en {OS_NAME}."
+        "Soy Diamant Assistant v1.6.0, integrado en {OS_NAME} y en Diamant Navigator con investigación multi-fuente, clima en vivo y memoria local.",
+        "Me llamo Diamant Assistant v1.6.0. Estoy aquí para apañarte rápido en {OS_NAME}."
       ],
       "actionCode": "NONE"
     },
     {
       "id": "capabilities",
       "isRegex": false,
-      "keywords": ["que puedes hacer", "ayuda", "comandos", "funciones", "qué puedes hacer"],
+      "keywords": [
+        "que puedes hacer", "qué puedes hacer", "ayuda", "comandos",
+        "funciones", "ayda", "cmdandos"
+      ],
       "responses": [
-        "Puedo poner alarmas ('pon una alarma a las 07:30'), revisar tus correos ('revisa mi correo'), darte ideas claras investigando en múltiples fuentes ('investiga...' o 'averigua detallado sobre...'), mostrar el clima, lanzar moneda, abrir sitios y abrir apps de {OS_NAME}."
+        "Puedo poner alarmas ('pon una alarma a las 07:30'), crear eventos ('crea un evento hoy a las 21:00 jugar Persona 3'), revisar tus correos ('revisa mi correo'), darte ideas claras investigando en múltiples fuentes, mostrar el clima o lanzar moneda en {OS_NAME}."
       ],
       "actionCode": "NONE"
     },
     {
       "id": "reaction_relief",
       "isRegex": false,
-      "keywords": ["menos mal", "que bueno", "ufa", "menos mal que", "bueno saberlo", "menos mal bro", "menos mal que lo bloqueaste"],
+      "keywords": [
+        "menos mal", "que bueno", "qué bueno", "ufa", "menos mal que",
+        "bueno saberlo", "menos mal bro", "menos mal que lo bloqueaste"
+      ],
       "responses": [
         "¡Jaja, sí! Hay que mantener limpio y seguro {OS_NAME} de cosas raras.",
         "Sisa, por algo estamos blindados por seguridad por acá, {NICKNAME}.",
@@ -304,7 +381,10 @@
     {
       "id": "good_job",
       "isRegex": false,
-      "keywords": ["excelente", "genial", "crack", "se ve filete", "quedó filete", "quedo filete", "tremendo"],
+      "keywords": [
+        "excelente", "genial", "crack", "se ve filete", "quedó filete",
+        "quedo filete", "tremendo", "bacan", "bacán", "filete"
+      ],
       "responses": [
         "¡Se agradece, {NICKNAME}! Seguimos puliendo {OS_NAME} a toda máquina.",
         "¡Esa es la actitud, {NICKNAME}! Si quieres sumar más cosas, avísame nomás."
@@ -314,7 +394,10 @@
     {
       "id": "bored",
       "isRegex": false,
-      "keywords": ["estoy aburrido", "aburrimiento", "que hacemos", "qué hacemos"],
+      "keywords": [
+        "estoy aburrido", "aburrimiento", "que hacemos", "qué hacemos",
+        "estoy abrrido"
+      ],
       "responses": [
         "Cero aburrimiento por acá, {NICKNAME}: pídemelo con 'dato retro', 'chiste' o dime 'cara o sello'."
       ],
@@ -323,7 +406,10 @@
     {
       "id": "how_are_you",
       "isRegex": false,
-      "keywords": ["como estas", "que tal todo", "todo bien", "como va", "cómo estás"],
+      "keywords": [
+        "como estas", "cómo estás", "que tal todo", "qué tal todo",
+        "todo bien", "como va", "cómo va", "como ests"
+      ],
       "responses": [
         "¡Impecable por acá, {NICKNAME}! Livianito, rápido y al 100% en {OS_NAME}. ¿Y tú?",
         "Todo joya por {OS_NAME}. ¿En qué te puedo apañar hoy?"
@@ -333,7 +419,10 @@
     {
       "id": "get_time",
       "isRegex": false,
-      "keywords": ["que hora es", "dime la hora", "hora actual", "la hora", "qué hora es"],
+      "keywords": [
+        "que hora es", "qué hora es", "dime la hora", "hora actual",
+        "la hora", "q hora es", "la hra"
+      ],
       "responses": [
         "Son las {TIME}, {NICKNAME}.",
         "Ahora mismo son las {TIME} en {OS_NAME}."
@@ -343,7 +432,10 @@
     {
       "id": "get_date",
       "isRegex": false,
-      "keywords": ["que dia es", "fecha", "en que fecha estamos", "hoy es", "qué día es"],
+      "keywords": [
+        "que dia es", "qué día es", "fecha", "en que fecha estamos",
+        "hoy es", "que fcha es"
+      ],
       "responses": [
         "Hoy estamos a {DATE}, {NICKNAME}."
       ],
@@ -352,7 +444,10 @@
     {
       "id": "open_calc",
       "isRegex": false,
-      "keywords": ["calculadora", "abre la calculadora", "calcular", "calc"],
+      "keywords": [
+        "calculadora", "calculdora", "abre la calculadora",
+        "calcular", "calc", "calcu"
+      ],
       "responses": [
         "Abriendo la calculadora al tiro, {NICKNAME}.",
         "Listo, sacando cuentas aquí tienes la calculadora."
@@ -362,7 +457,10 @@
     {
       "id": "open_notepad",
       "isRegex": false,
-      "keywords": ["bloc de notas", "notas", "notepad", "apuntar"],
+      "keywords": [
+        "bloc de notas", "bloc de ntas", "notas", "ntas",
+        "notepad", "apuntar"
+      ],
       "responses": [
         "Abriendo el bloc de notas para que apuntes tus ideas, {NICKNAME}.",
         "Aquí tienes donde anotar lo que quieras, {NICKNAME}."
@@ -372,7 +470,10 @@
     {
       "id": "open_explorer",
       "isRegex": false,
-      "keywords": ["explorador", "archivos", "carpeta", "mi pc"],
+      "keywords": [
+        "explorador", "explroador", "archivos", "archvos",
+        "carpeta", "mi pc"
+      ],
       "responses": [
         "Abriendo el explorador de archivos de {OS_NAME}, {NICKNAME}."
       ],
@@ -381,7 +482,10 @@
     {
       "id": "open_settings",
       "isRegex": false,
-      "keywords": ["ajustes", "configuracion", "opciones", "panel de control"],
+      "keywords": [
+        "ajustes", "ajusts", "configuracion", "configuración",
+        "configurcion", "opciones", "panel de control"
+      ],
       "responses": [
         "Abriendo los ajustes de {OS_NAME}.",
         "Entrando al panel de configuración del sistema, {NICKNAME}."
@@ -391,7 +495,10 @@
     {
       "id": "joke",
       "isRegex": false,
-      "keywords": ["chiste", "cuentame un chiste", "hazme reir", "algo gracioso"],
+      "keywords": [
+        "chiste", "chsite", "chistes", "cuentame un chiste",
+        "cuéntame un chiste", "hazme reir", "hazme reír", "algo gracioso"
+      ],
       "responses": [
         "Buscando un chiste aleatorio en la web para sacarte una sonrisa, {NICKNAME}..."
       ],
@@ -401,7 +508,10 @@
     {
       "id": "thanks",
       "isRegex": false,
-      "keywords": ["gracias", "muchas gracias", "te pasaste", "vale", "buena"],
+      "keywords": [
+        "gracias", "grcias", "muchas gracias", "te pasaste",
+        "vale", "buena", "se agradece"
+      ],
       "responses": [
         "¡De nada, {NICKNAME}! Para eso estamos.",
         "¡Te pasaste tú! Avísame cualquier cosa en {OS_NAME}."

@@ -102,7 +102,8 @@
       "id": "greeting",
       "isRegex": false,
       "keywords": [
-        "hola", "buenos dias", "buenas tardes", "buenas noches", "hey diamant", "que tal", "ola", "buenas",
+        "hola", "buenos dias", "buenas tardes", "buenas noches", "wenos dias", "wenos tardes",
+        "wenos noches", "hey diamant", "que tal", "q tal", "ola", "buenas",
         "wena", "wenass", "holi", "holis", "que onda"
       ],
       "responses": [
@@ -143,7 +144,7 @@
       "keywords": [
         "que eventos tengo", "qué eventos tengo", "que evntos tengo",
         "revisa mi calendario", "revisar calendario", "ver calendario", "ver calnedario",
-        "mi agenda", "eventos de hoy", "mis eventos", "calendario"
+        "mi agenda", "eventos de hoy", "mis eventos", "abre el calendario"
       ],
       "responses": [
         "Revisando tu agenda en {OS_NAME}, {NICKNAME}..."
@@ -172,10 +173,23 @@
         "^(?:despiertame|despiértame|despiertme)\\s+a\\s+las?\\s+(\\d{1,2}:\\d{2})(?:\\s+(.+))?$"
       ],
       "responses": [
-        "Dejando lista la alarma para las {MATCH_1}:{MATCH_2}, {NICKNAME}."
+        "Dejando lista la alarma para las {MATCH_1}, {NICKNAME}."
       ],
       "actionCode": "SET_ALARM",
-      "actionPayload": "{MATCH_1}|{MATCH_2}|{MATCH_3}"
+      "actionPayload": "{MATCH_1}|{MATCH_2}"
+    },
+    {
+      "id": "set_alarm_hour_only_regex",
+      "isRegex": true,
+      "keywords": [
+        "^(?:pon|coloca|crea|programa)\\s+(?:una\\s+)?(?:alarma|alrma|alrm)\\s+a\\s+las?\\s+(\\d{1,2})(?:\\s+(.+))?$",
+        "^(?:alarma|alrma)\\s+a\\s+las?\\s+(\\d{1,2})(?:\\s+(.+))?$"
+      ],
+      "responses": [
+        "Dejando lista la alarma para las {MATCH_1}:00, {NICKNAME}."
+      ],
+      "actionCode": "SET_ALARM",
+      "actionPayload": "{MATCH_1}:00|{MATCH_2}"
     },
     {
       "id": "stop_alarm",
@@ -207,7 +221,7 @@
       "isRegex": false,
       "keywords": [
         "revisar correo", "ver correos", "ver coreos", "mis correos", "mis coreos",
-        "correo nuevo", "revisa correo", "revisar coreo"
+        "correo nuevo", "revisa correo", "revisar coreo", "revisa mi gmail"
       ],
       "responses": [
         "Revisando si tienes correos nuevos en {OS_NAME}, {NICKNAME}..."
@@ -458,8 +472,8 @@
       "id": "open_notepad",
       "isRegex": false,
       "keywords": [
-        "bloc de notas", "bloc de ntas", "notas", "ntas",
-        "notepad", "apuntar"
+        "bloc de notas", "bloc de ntas", "abre el bloc de notas",
+        "notepad", "abrir notas", "apuntar algo"
       ],
       "responses": [
         "Abriendo el bloc de notas para que apuntes tus ideas, {NICKNAME}.",
@@ -471,8 +485,8 @@
       "id": "open_explorer",
       "isRegex": false,
       "keywords": [
-        "explorador", "explroador", "archivos", "archvos",
-        "carpeta", "mi pc"
+        "explorador", "explroador", "abre el explorador",
+        "explorador de archivos", "abrir archivos", "mi pc"
       ],
       "responses": [
         "Abriendo el explorador de archivos de {OS_NAME}, {NICKNAME}."
@@ -484,7 +498,7 @@
       "isRegex": false,
       "keywords": [
         "ajustes", "ajusts", "configuracion", "configuración",
-        "configurcion", "opciones", "panel de control"
+        "configurcion", "abrir ajustes", "panel de control"
       ],
       "responses": [
         "Abriendo los ajustes de {OS_NAME}.",
@@ -510,7 +524,7 @@
       "isRegex": false,
       "keywords": [
         "gracias", "grcias", "muchas gracias", "te pasaste",
-        "vale", "buena", "se agradece"
+        "vale", "se agradece"
       ],
       "responses": [
         "¡De nada, {NICKNAME}! Para eso estamos.",
